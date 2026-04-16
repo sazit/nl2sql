@@ -1,0 +1,37 @@
+[
+    {
+        "id": "simple_count",
+        "question": "How many customers do we have?",
+        "expected_tables": ["dbo.Customers"],
+        "expected_pattern": "SELECT COUNT",
+        "notes": "Basic aggregation query"
+    },
+    {
+        "id": "top_n",
+        "question": "Show top 10 products by revenue",
+        "expected_tables": ["dbo.Products", "dbo.OrderDetails"],
+        "expected_pattern": "TOP 10",
+        "notes": "Requires JOIN and aggregation"
+    },
+    {
+        "id": "time_filter",
+        "question": "What were the sales last month?",
+        "expected_tables": ["dbo.Orders"],
+        "expected_pattern": "DATEADD|DATEDIFF",
+        "notes": "Date arithmetic in T-SQL"
+    },
+    {
+        "id": "where_clause",
+        "question": "List all orders from New York",
+        "expected_tables": ["dbo.Orders"],
+        "expected_pattern": "WHERE",
+        "notes": "Simple filter query"
+    },
+    {
+        "id": "groupby",
+        "question": "Show total sales by region",
+        "expected_tables": ["dbo.Orders"],
+        "expected_pattern": "GROUP BY",
+        "notes": "Aggregation with grouping"
+    }
+]
